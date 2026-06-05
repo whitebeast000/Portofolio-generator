@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortfolioForge — Developer Portfolio Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ── TOP NAV ── -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__logo">⬡</span>
+      <span class="topbar__name">PortfolioForge</span>
+      <span class="topbar__badge">BETA</span>
+    </div>
+    <nav class="topbar__actions">
+      <!-- Theme switcher -->
+      <div class="theme-switcher" role="group" aria-label="Select theme">
+        <button class="theme-btn active" data-theme="dark"   title="Dark">◐</button>
+        <button class="theme-btn"        data-theme="light"  title="Light">○</button>
+        <button class="theme-btn"        data-theme="neon"   title="Neon">✦</button>
+        <button class="theme-btn"        data-theme="minimal" title="Minimal">▭</button>
+      </div>
+      <button class="btn btn--outline" id="btn-reset" title="Clear all data">Reset</button>
+      <button class="btn btn--primary" id="btn-export">Export PDF</button>
+    </nav>
+  </header>
+
+  <!-- ── MAIN SPLIT LAYOUT ── -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: FORM -->
+    <aside class="panel panel--form" id="form-panel">
+      <div class="panel__inner">
+
+        <!-- Section tabs -->
+        <div class="section-tabs" role="tablist">
+          <button class="tab active" data-section="basics"     role="tab">Basics</button>
+          <button class="tab"        data-section="skills"     role="tab">Skills</button>
+          <button class="tab"        data-section="projects"   role="tab">Projects</button>
+          <button class="tab"        data-section="experience" role="tab">Experience</button>
+          <button class="tab"        data-section="education"  role="tab">Education</button>
+          <button class="tab"        data-section="contact"    role="tab">Contact</button>
+        </div>
+
+        <!-- ── BASICS ── -->
+        <section class="form-section active" id="section-basics">
+          <div class="form-section__header">
+            <h2>Personal Info</h2>
+            <p>Your headline details — make them count.</p>
+          </div>
+
+          <div class="field field--avatar">
+            <label>Profile Image URL</label>
+            <div class="avatar-row">
+              <div class="avatar-preview" id="avatar-preview">
+                <img id="avatar-img" src="" alt="Preview" onerror="this.style.display='none'" />
+                <span class="avatar-placeholder" id="avatar-ph">?</span>
+              </div>
+              <input class="input" type="url" id="profile_image" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input class="input" type="text" id="name" placeholder="Alex Rivera" />
+          </div>
+
+          <div class="field">
+            <label for="role">Role / Title <span class="req">*</span></label>
+            <input class="input" type="text" id="role" placeholder="Full-Stack Developer" />
+          </div>
+
+          <div class="field">
+            <label for="tagline">Tagline</label>
+            <input class="input" type="text" id="tagline" placeholder="Building the web, one commit at a time." />
+          </div>
+
+          <div class="field">
+            <label for="about">About Me</label>
+            <textarea class="input input--textarea" id="about" rows="5" placeholder="Write a compelling bio..."></textarea>
+          </div>
+        </section>
+
+        <!-- ── SKILLS ── -->
+        <section class="form-section" id="section-skills">
+          <div class="form-section__header">
+            <h2>Skills</h2>
+            <p>Add skills with proficiency levels.</p>
+          </div>
+          <div id="skills-list" class="dynamic-list"></div>
+          <button class="btn btn--ghost btn--add" id="add-skill">+ Add Skill</button>
+        </section>
+
+        <!-- ── PROJECTS ── -->
+        <section class="form-section" id="section-projects">
+          <div class="form-section__header">
+            <h2>Projects</h2>
+            <p>Showcase your best work.</p>
+          </div>
+          <div id="projects-list" class="dynamic-list"></div>
+          <button class="btn btn--ghost btn--add" id="add-project">+ Add Project</button>
+        </section>
+
+        <!-- ── EXPERIENCE ── -->
+        <section class="form-section" id="section-experience">
+          <div class="form-section__header">
+            <h2>Experience</h2>
+            <p>Your professional journey.</p>
+          </div>
+          <div id="experience-list" class="dynamic-list"></div>
+          <button class="btn btn--ghost btn--add" id="add-experience">+ Add Experience</button>
+        </section>
+
+        <!-- ── EDUCATION ── -->
+        <section class="form-section" id="section-education">
+          <div class="form-section__header">
+            <h2>Education</h2>
+            <p>Academic background & certifications.</p>
+          </div>
+          <div id="education-list" class="dynamic-list"></div>
+          <button class="btn btn--ghost btn--add" id="add-education">+ Add Education</button>
+        </section>
+
+        <!-- ── CONTACT ── -->
+        <section class="form-section" id="section-contact">
+          <div class="form-section__header">
+            <h2>Contact & Social</h2>
+            <p>How the world reaches you.</p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" placeholder="alex@example.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input class="input" type="tel" id="phone" placeholder="+1 555 000 0000" />
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <input class="input" type="text" id="location" placeholder="San Francisco, CA" />
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input class="input" type="url" id="website" placeholder="https://yoursite.com" />
+          </div>
+          <div class="field">
+            <label for="github">GitHub</label>
+            <input class="input" type="text" id="github" placeholder="github.com/username" />
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn</label>
+            <input class="input" type="text" id="linkedin" placeholder="linkedin.com/in/username" />
+          </div>
+          <div class="field">
+            <label for="twitter">Twitter / X</label>
+            <input class="input" type="text" id="twitter" placeholder="@handle" />
+          </div>
+        </section>
+
+      </div><!-- /panel__inner -->
+    </aside>
+
+    <!-- RIGHT PANEL: PREVIEW -->
+    <section class="panel panel--preview" id="preview-panel">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar__label">Live Preview</div>
+        <div class="preview-toolbar__controls">
+          <button class="icon-btn" id="btn-zoom-out" title="Zoom out">−</button>
+          <span class="zoom-label" id="zoom-label">100%</span>
+          <button class="icon-btn" id="btn-zoom-in"  title="Zoom in">+</button>
+          <button class="icon-btn" id="btn-scroll-top" title="Scroll to top">↑</button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap" id="preview-wrap">
+        <div class="preview-frame" id="portfolio-preview">
+          <!-- Rendered live by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /workspace -->
+
+  <script src="script.js"></script>
+</body>
+</html>
